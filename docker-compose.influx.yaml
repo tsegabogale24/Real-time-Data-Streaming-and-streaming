@@ -1,0 +1,19 @@
+services:
+  influxdb:
+    image: influxdb:2.6
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    environment:
+     - INFLUXDB_INIT_MODE=setup
+     - INFLUXDB_INIT_USERNAME=admin
+     - INFLUXDB_INIT_PASSWORD=admin123
+     - INFLUXDB_INIT_ORG=IOT
+     - INFLUXDB_INIT_BUCKET=iot
+     - INFLUXDB_INIT_ADMIN_TOKEN=SuperSecretToken123
+
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+
+volumes:
+  influxdb-data:
